@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Volume e Peso - Estilo Hallownest</title>
+    <title>Calculadora de Volume e Peso - </title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap');
 
@@ -16,7 +15,7 @@
 
         body {
             font-family: 'Cinzel', serif;
-            overflow: hidden;
+            /* CORREÇÃO: Removido 'overflow: hidden;' para permitir a rolagem em telas pequenas */
             background-color: #0d1018;
             color: #f0f8ff;
         }
@@ -24,7 +23,8 @@
         #container {
             display: flex;
             width: 100vw;
-            height: 100vh;
+            /* CORREÇÃO: Alterado de 'height' para 'min-height' para permitir que o container cresça */
+            min-height: 100vh;
             position: relative;
         }
 
@@ -39,6 +39,8 @@
             transition: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
             display: flex;
             flex-direction: column;
+            /* Adicionado para garantir que não encolha no layout flex */
+            flex-shrink: 0;
         }
 
         #cena {
@@ -154,9 +156,12 @@
             background: #6c80a1;
         }
 
+        /* --- INÍCIO DAS CORREÇÕES PARA MOBILE --- */
         @media (max-width: 768px) {
             #container {
                 flex-direction: column;
+                /* Permite que a altura se ajuste ao conteúdo */
+                height: auto;
             }
         
             #controles {
@@ -165,6 +170,12 @@
                 border-right: none;
                 border-bottom: 2px solid #3a4c6a;
                 padding: 20px;
+            }
+
+            /* CORREÇÃO: Adicionada regra para garantir que a cena 3D tenha altura */
+            #cena {
+                min-height: 400px; /* Altura mínima para a visualização */
+                height: 60vh;     /* Ocupa 60% da altura da tela */
             }
         
             h2 {
@@ -176,6 +187,7 @@
                 margin-top: 20px;
             }
         }
+        /* --- FIM DAS CORREÇÕES PARA MOBILE --- */
     </style>
 </head>
 <body>
