@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Volume e Peso - Estilo Hallownest</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            overflow: hidden;
+            background-color: #0d1018;
+            color: #f0f8ff;
+        }
+
+        #container {
+            display: flex;
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        #controles {
+            width: 380px;
+            padding: 30px;
+            background: #10141f;
+            border-right: 2px solid #3a4c6a;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            overflow-y: auto;
+            transition: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        #cena {
+            flex-grow: 1;
+            position: relative;
+            background: radial-gradient(circle at center, #1b2232 0%, #0d1018 100%);
+        }
+
+        h2 {
+            color: #a2bde8;
+            font-weight: 700;
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 35px;
+            text-shadow: 0 0 12px rgba(162, 189, 232, 0.4);
+            letter-spacing: 2px;
+            border-bottom: 1px solid #3a4c6a;
+            padding-bottom: 15px;
+        }
+
+        label {
+            color: #cdd7e5;
+            font-weight: 400;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 25px;
+            border: 1px solid #3a4c6a;
+            border-radius: 4px;
+            background: #1b2232;
+            color: #f0f8ff;
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            transition: all 0.3s ease-in-out;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #a2bde8;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 10px rgba(162, 189, 232, 0.3);
+        }
+
+        input:hover {
+            border-color: #6c80a1;
+        }
+
+        #resultado {
+            margin-top: auto;
+            font-weight: 700;
+            font-size: 18px;
+            text-align: center;
+            background: #1b2232;
+            color: #f0f8ff;
+            padding: 20px;
+            border-radius: 4px;
+            border: 1px solid #3a4c6a;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease;
+            animation: fadeIn 1s ease-out;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .info {
+            font-size: 12px;
+            color: #6c80a1;
+            display: block;
+            margin-bottom: 15px;
+            margin-top: -5px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .volume-label, .dimension-label {
+            font-family: 'Cinzel', serif;
+            color: #f0f8ff;
+            background: rgba(13, 16, 24, 0.8);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            border: 1px solid #6c80a1;
+            text-shadow: 0 0 5px #000;
+            pointer-events: none;
+        }
+
+        #controles::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #controles::-webkit-scrollbar-track {
+            background: #10141f;
+        }
+
+        #controles::-webkit-scrollbar-thumb {
+            background: #3a4c6a;
+            border-radius: 3px;
+        }
+
+        #controles::-webkit-scrollbar-thumb:hover {
+            background: #6c80a1;
+        }
+
+        @media (max-width: 768px) {
+            #container {
+                flex-direction: column;
+            }
+        
+            #controles {
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 2px solid #3a4c6a;
+                padding: 20px;
+            }
+        
+            h2 {
+                font-size: 16px;
+                margin-bottom: 20px;
+            }
+        
+            #resultado {
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <div id="controles">
+        <h2>Calculadora de Volume</h2>
+        <label for="largura">Largura (cm)</label>
+        <input type="number" id="largura" value="40" min="1" step="0.1">
+
+        <label for="altura">Altura (cm)</label>
+        <input type="number" id="altura" value="60" min="1" step="0.1">
+
+        <label for="profundidade">Profundidade (cm)</label>
+        <input type="number" id="profundidade" value="20" min="1" step="0.1">
+        
+        <label for="densidade">Densidade (g/cm³)</label>
+        <input type="number" id="densidade" value="1" min="0.1" step="0.01">
+
+        <div id="resultado"></div>
+    </div>
+    <div id="cena"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
+
+<script>
+    const larguraInput = document.getElementById('largura');
+    const alturaInput = document.getElementById('altura');
+    const profundidadeInput = document.getElementById('profundidade');
+    const densidadeInput = document.getElementById('densidade');
+    const resultadoDiv = document.getElementById('resultado');
+    const cenaContainer = document.getElementById('cena');
+
+    let cena, camera, renderizador, objeto, controles, labelRenderer;
+    let particulas;
+
+    function init() {
+        cena = new THREE.Scene();
+        cena.fog = new THREE.FogExp2(0x0d1018, 0.005);
+
+        camera = new THREE.PerspectiveCamera(60, cenaContainer.clientWidth / cenaContainer.clientHeight, 0.1, 2000);
+        camera.position.set(80, 60, 120);
+
+        renderizador = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderizador.setSize(cenaContainer.clientWidth, cenaContainer.clientHeight);
+        renderizador.setPixelRatio(window.devicePixelRatio);
+        cenaContainer.appendChild(renderizador.domElement);
+
+        labelRenderer = new THREE.CSS2DRenderer();
+        labelRenderer.setSize(cenaContainer.clientWidth, cenaContainer.clientHeight);
+        labelRenderer.domElement.style.position = 'absolute';
+        labelRenderer.domElement.style.top = '0px';
+        labelRenderer.domElement.style.pointerEvents = 'none';
+        cenaContainer.appendChild(labelRenderer.domElement);
+
+        const luzAmbiente = new THREE.AmbientLight(0x405a82, 0.7);
+        cena.add(luzAmbiente);
+
+        const luzDirecional = new THREE.DirectionalLight(0xffffff, 0.3);
+        luzDirecional.position.set(-100, 100, 50);
+        cena.add(luzDirecional);
+        
+        const luzPonto = new THREE.PointLight(0xa2bde8, 0.5, 300);
+        luzPonto.position.set(50, 50, 50);
+        cena.add(luzPonto);
+
+        criarParticulas();
+
+        controles = new THREE.OrbitControls(camera, renderizador.domElement);
+        controles.enableDamping = true;
+        controles.dampingFactor = 0.04;
+        controles.minDistance = 50;
+        controles.maxDistance = 500;
+        controles.autoRotate = true;
+        controles.autoRotateSpeed = 0.3;
+
+        function animar() {
+            requestAnimationFrame(animar);
+            controles.update();
+            
+            if (particulas) {
+                particulas.rotation.y += 0.0002;
+            }
+
+            renderizador.render(cena, camera);
+            labelRenderer.render(cena, camera);
+        }
+        animar();
+    }
+
+    function criarParticulas() {
+        const geometria = new THREE.BufferGeometry();
+        const vertices = [];
+        const numParticulas = 800;
+
+        for (let i = 0; i < numParticulas; i++) {
+            const x = (Math.random() - 0.5) * 1500;
+            const y = (Math.random() - 0.5) * 1500;
+            const z = (Math.random() - 0.5) * 1500;
+            vertices.push(x, y, z);
+        }
+
+        geometria.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+        const material = new THREE.PointsMaterial({
+            color: 0x6c80a1,
+            size: 1.5,
+            transparent: true,
+            opacity: 0.4
+        });
+
+        particulas = new THREE.Points(geometria, material);
+        cena.add(particulas);
+    }
+
+    function criarLabel(texto, classeCSS) {
+        const div = document.createElement('div');
+        div.className = classeCSS;
+        div.textContent = texto;
+        return new THREE.CSS2DObject(div);
+    }
+
+    function calcularEDesenhar() {
+        const largura = parseFloat(larguraInput.value) || 0;
+        const altura = parseFloat(alturaInput.value) || 0;
+        const profundidade = parseFloat(profundidadeInput.value) || 0;
+        const densidade = parseFloat(densidadeInput.value) || 0;
+
+        const volumeCm3 = largura * altura * profundidade;
+        const volumeLitros = volumeCm3 / 1000;
+        const pesoKg = (volumeCm3 * densidade) / 1000;
+
+        resultadoDiv.innerHTML = `Volume: <strong>${volumeLitros.toFixed(2)} L</strong><br>Peso Estimado: <strong>${pesoKg.toFixed(2)} kg</strong>`;
+
+        if (objeto) {
+            while(objeto.children.length > 0){ 
+                objeto.remove(objeto.children[0]); 
+            }
+            if (objeto.geometry) objeto.geometry.dispose();
+            if (objeto.material) objeto.material.dispose();
+            cena.remove(objeto);
+        }
+
+        const geometria = new THREE.BoxGeometry(largura, altura, profundidade);
+        const material = new THREE.MeshStandardMaterial({
+            color: 0x3a4c6a,
+            metalness: 0.1,
+            roughness: 0.6,
+            transparent: true,
+            opacity: 0.85
+        });
+
+        objeto = new THREE.Mesh(geometria, material);
+        
+        const arestas = new THREE.EdgesGeometry(geometria);
+        const materialLinha = new THREE.LineBasicMaterial({ color: 0xa2bde8, linewidth: 2 });
+        const wireframe = new THREE.LineSegments(arestas, materialLinha);
+        objeto.add(wireframe);
+
+        const volumeLabel = criarLabel(`${volumeLitros.toFixed(2)} L`, 'volume-label');
+        volumeLabel.position.set(0, altura / 2 + 20, 0);
+        objeto.add(volumeLabel);
+
+        const larguraLabel = criarLabel(`${largura.toFixed(1)} cm`, 'dimension-label');
+        larguraLabel.position.set(0, -altura / 2 - 15, 0);
+        objeto.add(larguraLabel);
+
+        const alturaLabel = criarLabel(`${altura.toFixed(1)} cm`, 'dimension-label');
+        alturaLabel.position.set(largura / 2 + 25, 0, 0);
+        objeto.add(alturaLabel);
+
+        const profundidadeLabel = criarLabel(`${profundidade.toFixed(1)} cm`, 'dimension-label');
+        profundidadeLabel.position.set(0, 0, profundidade / 2 + 15);
+        objeto.add(profundidadeLabel);
+
+        cena.add(objeto);
+        controles.target.copy(objeto.position);
+    }
+
+    function setupEventListeners() {
+        const inputs = [larguraInput, alturaInput, profundidadeInput, densidadeInput];
+        inputs.forEach(input => {
+            input.addEventListener('input', calcularEDesenhar);
+        });
+    }
+
+    window.addEventListener('resize', () => {
+        camera.aspect = cenaContainer.clientWidth / cenaContainer.clientHeight;
+        camera.updateProjectionMatrix();
+        renderizador.setSize(cenaContainer.clientWidth, cenaContainer.clientHeight);
+        labelRenderer.setSize(cenaContainer.clientWidth, cenaContainer.clientHeight);
+    });
+
+    init();
+    calcularEDesenhar();
+    setupEventListeners();
+</script>
+</body>
+</html>
